@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Smart Queue Pro | Business Application & Launch System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* CRITICAL FIX FOR FOOTER - NO GAPS */
+    html {
+      height: 100%;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f6eee1 0%, #ecbc7c 50%, #f9b952 100%);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      padding: 2rem 1.8rem;
+      color: #3a2c1f;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dashboard-container {
+      max-width: 1600px;
+      margin: 0 auto;
+      width: 100%;
+      flex: 1;
+    }
+
+    .main-header {
+      background: rgba(255, 250, 240, 0.96);
+      backdrop-filter: blur(16px);
+      border-radius: 2.5rem;
+      padding: 1rem 2rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border: 1px solid rgba(210, 180, 140, 0.5);
+      box-shadow: 0 20px 35px -12px rgba(100, 70, 40, 0.15);
+    }
+
+    .logo h1 {
+      font-size: 1.9rem;
+      background: linear-gradient(135deg, #c47b2e, #a05a1a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      background: linear-gradient(95deg, #d4923a, #c47a2a);
+      color: #fff8f0;
+      border-radius: 60px;
+      padding: 0.4rem 1.2rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .badge-group {
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .dashboard-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .business-master, .insights-panel, .applications-panel {
+      background: rgba(255, 252, 245, 0.98);
+      backdrop-filter: blur(4px);
+      border-radius: 2rem;
+      padding: 1.8rem;
+      border: 1px solid rgba(210, 180, 140, 0.4);
+      box-shadow: 0 25px 40px -12px rgba(80, 60, 35, 0.2);
+    }
+
+    .business-master {
+      flex: 1.5;
+      min-width: 360px;
+    }
+
+    .insights-panel {
+      flex: 1;
+      min-width: 320px;
+    }
+
+    .applications-panel {
+      width: 100%;
+      margin-top: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      color: #b8622a;
+      border-left: 5px solid #e6b87e;
+      padding-left: 1rem;
+      margin-bottom: 1.4rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h3 {
+      color: #c47a2e;
+      margin: 1.5rem 0 1rem 0;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #8b6946;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.8rem 1.2rem;
+      border-radius: 1.75rem;
+      border: 1px solid #e2d4c0;
+      background: #fffef9;
+      color: #3a2c1f;
+      font-family: inherit;
+      transition: all 0.25s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #c49a6c;
+      box-shadow: 0 0 0 3px rgba(196, 154, 108, 0.2);
+    }
+
+    button {
+      background: linear-gradient(95deg, #c4813a, #b5672a);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.4rem;
+      border-radius: 2rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-right: 0.6rem;
+      margin-top: 0.3rem;
+      font-size: 0.85rem;
+    }
+
+    button.primary {
+      background: linear-gradient(95deg, #d4923a, #c47a2a);
+    }
+
+    .application-card, .business-card {
+      background: #fffef7;
+      border-radius: 1.3rem;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border-left: 5px solid #e6b87e;
+      transition: all 0.2s ease;
+    }
+
+    .application-card:hover, .business-card:hover {
+      transform: translateX(4px);
+      box-shadow: 0 4px 12px rgba(196, 122, 42, 0.1);
+    }
+
+    .application-header, .business-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .business-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #5a3e2a;
+    }
+
+    .status-badge {
+      padding: 0.3rem 0.8rem;
+      border-radius: 2rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .status-pending {
+      background: #fef3c7;
+      color: #d97706;
+    }
+
+    .status-approved {
+      background: #d1fae5;
+      color: #059669;
+    }
+
+    .status-rejected {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .status-launched {
+      background: #dbeafe;
+      color: #2563eb;
+    }
+
+    .application-details, .business-details {
+      font-size: 0.85rem;
+      color: #6b5a4a;
+      margin-top: 0.5rem;
+    }
+
+    .application-details p, .business-details p {
+      margin: 0.3rem 0;
+    }
+
+    .btn-approve, .btn-reject, .btn-launch {
+      padding: 0.4rem 1rem;
+      font-size: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .btn-approve {
+      background: #059669;
+    }
+
+    .btn-reject {
+      background: #dc2626;
+    }
+
+    .btn-launch {
+      background: #2563eb;
+    }
+
+    .stats-card {
+      background: linear-gradient(125deg, #fffaf0, #fff5e6);
+      border-radius: 1.5rem;
+      padding: 1.2rem;
+      margin-bottom: 1.2rem;
+      text-align: center;
+      border: 1px solid #e8d8c0;
+    }
+
+    .stats-number {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: #c47a2e;
+      line-height: 1;
+    }
+
+    .rating-stars {
+      color: #f4b842;
+      font-size: 1.3rem;
+      letter-spacing: 3px;
+    }
+
+    hr {
+      margin: 1.3rem 0;
+      border-color: #e8d8c0;
+    }
+
+    .service-item, .reservation-item {
+      background: #fffef7;
+      border-radius: 1.3rem;
+      padding: 1rem;
+      margin-bottom: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      border-left: 5px solid #e6b87e;
+    }
+
+    @media (max-width: 780px) {
+      body { padding: 1rem; }
+    }
+
+    .fa, .fas { margin-right: 6px; }
+
+    /* FOOTER STYLES - PERFECT FIT */
+    footer {
+      margin-top: auto;
+      width: 100%;
+      border-radius: 1rem 1rem 0 0;
+    }
+  </style>
+</head>
+<body>
+<div class="dashboard-container">
+  <div class="main-header">
+    <div class="logo"><h1><i class="fas fa-chalkboard-user"></i> SmartQ | Business Launch Platform</h1></div>
+    <div class="badge-group">
+      <span class="badge"><i class="fas fa-crown"></i> Admin Portal</span>
+      <span class="badge"><i class="fas fa-rocket"></i> Launch Ready</span>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+    <!-- LEFT PANEL: Business Application Form -->
+    <div class="business-master">
+      <h2><i class="fas fa-paper-plane"></i> Apply to List Your Business</h2>
+      <p style="color: #8b6946; font-size: 0.85rem; margin-bottom: 1rem;">No restrictions! Any business type welcome.</p>
+      
+      <div id="applicationForm">
+        <div class="form-group">
+          <label><i class="fas fa-store"></i> Business Name *</label>
+          <input type="text" id="applyBizName" placeholder="Enter your business name">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-tags"></i> Business Category *</label>
+          <input type="text" id="applyBizCategory" placeholder="e.g., Restaurant, Spa, Clinic, Salon, Retail, Fitness">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-location-dot"></i> Full Address *</label>
+          <textarea id="applyBizAddress" rows="2" placeholder="Complete address with landmark"></textarea>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-clock"></i> Working Hours</label>
+          <input type="text" id="applyBizHours" placeholder="e.g., Mon-Sun 9AM-10PM">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-phone-alt"></i> Contact Number *</label>
+          <input type="text" id="applyBizPhone" placeholder="+91 XXXXXXXXXX">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-envelope"></i> Email Address *</label>
+          <input type="email" id="applyBizEmail" placeholder="owner@business.com">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-align-left"></i> Business Description</label>
+          <textarea id="applyBizDesc" rows="3" placeholder="Tell us about your business, specialities, and why you want to join Smart Queue"></textarea>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-tachometer-alt"></i> Expected Monthly Customers</label>
+          <select id="applyBizVolume">
+            <option value="0-100">0-100 customers</option>
+            <option value="100-500">100-500 customers</option>
+            <option value="500-1000">500-1000 customers</option>
+            <option value="1000+">1000+ customers</option>
+          </select>
+        </div>
+        <button id="submitApplicationBtn" class="primary"><i class="fas fa-paper-plane"></i> Submit Application</button>
+      </div>
+
+      <hr>
+      <h3><i class="fas fa-chart-line"></i> Platform Statistics</h3>
+      <div class="stats-card">
+        <div>Total Businesses Launched</div>
+        <div class="stats-number" id="totalLaunchedStat">0</div>
+      </div>
+      <div class="stats-card">
+        <div>Pending Applications</div>
+        <div class="stats-number" id="pendingAppsStat">0</div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL: Active Businesses -->
+    <div class="insights-panel">
+      <h2><i class="fas fa-rocket"></i> Launched Businesses</h2>
+      <div id="activeBusinessesList" style="max-height: 500px; overflow-y: auto;"></div>
+    </div>
+  </div>
+
+  <!-- APPLICATIONS PANEL -->
+  <div class="applications-panel">
+    <h2><i class="fas fa-clipboard-list"></i> Business Applications (Review & Approve)</h2>
+    <div id="applicationsList" style="max-height: 400px; overflow-y: auto;"></div>
+  </div>
+</div>
+
+<!-- FOOTER - PERFECT FIT WITH NO GAPS -->
+<footer style="background: #232f3e; color: #ddd; font-family: 'Inter', sans-serif;">
+  <div style="background: #37475a; text-align: center; padding: 1rem; cursor: pointer; border-radius: 0.5rem 0.5rem 0 0;" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+    <span style="color: white; font-size: 0.85rem; font-weight: 500;">⬆️ Back to Top</span>
+  </div>
+  
+  <div style="max-width: 1400px; margin: 0 auto; padding: 2.5rem 2rem 1.5rem;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2rem; margin-bottom: 2.5rem;">
+      <div>
+        <h3 style="color: white; font-size: 1rem; margin-bottom: 1rem; font-weight: 700;">Get to Know Us</h3>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 0.6rem;"><a href="#" onclick="showAbout(); return false;" style="color: #ddd; text-decoration: none; font-size: 0.85rem;">About Smart Queue</a></li>
+          <li style="margin-bottom: 0.6rem;"><a href="#" onclick="showCareers(); return false;" style="color: #ddd; text-decoration: none; font-size: 0.85rem;">Careers</a></li>
+          <li style="margin-bottom: 0.6rem;"><a href="#" onclick="showAbout(); return false;" style="color: #ddd; text-decoration: none; font-size: 0.85rem;">Press Releases</a></li>
+          <li style="margin-bottom: 0.6rem;"><a href="#" onclick="showAbout(); return false;" style="color: #ddd; text-decoration: none; font-size: 0.85rem;">Sustainability</a></li>
+        </ul>
+      </div>
+      
+      <div>
+        <h3 style="color: white; font-size: 1rem; margin-bottom: 1rem; font-weight: 700;">Make Money with Us</h3>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 0.6rem;"><a href="#" onclick="showSellOnPlatform(); return false;" style="color: #ddd; text-decoration: none; font-size: 0.85rem;">Sell on Smart Queue</a></li>
+          <li style="margin-bottom: 0.6rem;"><a href="#" onclick="showAbout(); return false;" style="color: #ddd; text-decoration: none; font-size: 0.85rem;">Become a Partner</a></li>
+          <li style="margin-bottom: 0.6rem;"><a href="#" onclick="showSellOnPlatform(); return false;" style="color: #ddd; text-decoration: none; font-size: 0.85rem;">Advertise Your Business</a></li>
+          <li style="margin-bottom: 0.6rem;"><a href="#" onclick="scrollToSection('businessDashboard'); return false;" style="color: #ddd; text-decoration: none; font-size: 0.85rem;">Business Dashboard</a></li>
+        </ul>
+      </div>
+      
+      <div>
+        <h3 style="color: white; font-size: 1rem; margin-bottom: 1rem; font-weight: 700;">Payment & Services</h3>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 0.6rem;"><a href="#" onclick="showAbout(); return false;" style="color: #ddd; text-decoration: none; font-size: 0.85rem;">Secure Payments</a></li>
+          <li style="margin-bottom: 0.6rem;"><a href="#" onclick="showAbout(); return false;" style="color: #ddd; text-decoration: none; font-size: 0.85rem;">Booking Insurance</a></li>
+          <li style="margin-bottom: 0.6rem;"><a href="#" onclick="showAbout(); return false;" style="color: #ddd; text-decoration: none; font-size: 0.85rem;">Gift Cards</a></li>
+          <li style="margin-bottom: 0.6rem;"><a href="#" onclick="showAbout(); return false;" style="color: #ddd; text-decoration: none; font-size: 0.85rem;">Smart Queue Wallet</a></li>
+        </ul>
+      </div>
+      
+      <div>
+        <h3 style="color: white; font-size: 1rem; margin-bottom: 1rem; font-weight: 700;">Let Us Help You</h3>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 0.6rem;"><a href="#" onclick="showAccount(); return false;" style="color: #ddd; text-decoration: none; font-size: 0.85rem;">Your Account</a></li>
+          <li style="margin-bottom: 0.6rem;"><a href="#" onclick="showReservations(); return false;" style="color: #ddd; text-decoration: none; font-size: 0.85rem;">Your Reservations</a></li>
+          <li style="margin-bottom: 0.6rem;"><a href="#" onclick="helpCenter(); return false;" style="color: #ddd; text-decoration: none; font-size: 0.85rem;">Help Center</a></li>
+          <li style="margin-bottom: 0.6rem;"><a href="#" onclick="showSupport(); return false;" style="color: #ddd; text-decoration: none; font-size: 0.85rem;">24/7 Support</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <hr style="border-color: #3a4553; margin: 1.5rem 0;">
+    
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem;">
+      <div style="display: flex; align-items: center; gap: 0.8rem;">
+        <span style="font-size: 1.8rem;">🎫</span>
+        <span style="color: white; font-weight: 700; font-size: 1.2rem;">Smart Queue</span>
+      </div>
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <span style="color: #ccc; font-size: 0.75rem;">English (IN)</span>
+        <span style="color: #ccc; font-size: 0.75rem;">₹ INR</span>
+      </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 1.5rem;">
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-bottom: 1rem;">
+        <a href="#" style="color: #ddd; text-decoration: none; font-size: 0.7rem;">Conditions of Use</a>
+        <a href="#" style="color: #ddd; text-decoration: none; font-size: 0.7rem;">Privacy Notice</a>
+        <a href="#" style="color: #ddd; text-decoration: none; font-size: 0.7rem;">Interest-Based Ads</a>
+        <a href="#" style="color: #ddd; text-decoration: none; font-size: 0.7rem;">© 2025 Smart Queue, Inc.</a>
+      </div>
+      <div style="color: #888; font-size: 0.7rem; margin-top: 0.5rem;">
+        <span>LOCATION:- Bengaluru, India | 📞 +91 80 1234 5678 | ✉️ support@smartqueue.in</span>
+      </div>
+      <div style="color: #666; font-size: 0.65rem; margin-top: 0.8rem;">
+        Smart Queue - India's Leading Multi-Business Booking Platform
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Data structures for unlimited business applications
+  let businessApplications = [];
+  let launchedBusinesses = [];
+  let nextBusinessId = 1;
+
+  // Load data from localStorage
+  function loadApplicationData() {
+    const storedApps = localStorage.getItem('sq_business_applications');
+    const storedLaunched = localStorage.getItem('sq_launched_businesses');
+    
+    if(storedApps) {
+      businessApplications = JSON.parse(storedApps);
+    } else {
+      businessApplications = [
+        {
+          id: "app_1",
+          bizName: "Sunrise Cafe",
+          category: "Restaurant & Cafe",
+          address: "MG Road, Bengaluru",
+          hours: "8AM - 11PM",
+          phone: "+91 9876543210",
+          email: "sunrise@cafe.com",
+          description: "Artisan coffee and fresh bakery items. Cozy ambience perfect for remote work.",
+          volume: "500-1000",
+          status: "pending",
+          appliedDate: new Date(Date.now() - 3*86400000).toISOString()
+        },
+        {
+          id: "app_2",
+          bizName: "Elite Fitness Studio",
+          category: "Gym & Fitness",
+          address: "Whitefield, Bengaluru",
+          hours: "5AM - 11PM",
+          phone: "+91 9988776655",
+          email: "info@elitefitness.com",
+          description: "Premium gym with personal training, yoga, and crossfit zones.",
+          volume: "1000+",
+          status: "pending",
+          appliedDate: new Date(Date.now() - 1*86400000).toISOString()
+        }
+      ];
+    }
+    
+    if(storedLaunched) {
+      launchedBusinesses = JSON.parse(storedLaunched);
+      if(launchedBusinesses.length > 0) {
+        nextBusinessId = Math.max(...launchedBusinesses.map(b => parseInt(b.id.split('_')[1]))) + 1;
+      }
+    } else {
+      launchedBusinesses = [
+        {
+          id: "biz_1",
+          name: "Aroma Thai Spa",
+          category: "Spa & Wellness",
+          address: "Indiranagar, Bengaluru",
+          hours: "10AM-9PM",
+          phone: "+91 9876543210",
+          email: "aroma@spa.com",
+          description: "Traditional indian massage and wellness center",
+          volume: "500-1000",
+          services: [{ id: "s1", name: "indian Massage", price: 1500, duration: "60" }],
+          launchDate: new Date(Date.now() - 30*86400000).toISOString(),
+          rating: 4.8,
+          totalBookings: 156
+        }
+      ];
+    }
+    
+    updateStats();
+  }
+
+  function saveApplications() {
+    localStorage.setItem('sq_business_applications', JSON.stringify(businessApplications));
+  }
+
+  function saveLaunchedBusinesses() {
+    localStorage.setItem('sq_launched_businesses', JSON.stringify(launchedBusinesses));
+  }
+
+  function submitApplication() {
+    const bizName = document.getElementById('applyBizName').value.trim();
+    const category = document.getElementById('applyBizCategory').value.trim();
+    const address = document.getElementById('applyBizAddress').value.trim();
+    const hours = document.getElementById('applyBizHours').value.trim();
+    const phone = document.getElementById('applyBizPhone').value.trim();
+    const email = document.getElementById('applyBizEmail').value.trim();
+    const description = document.getElementById('applyBizDesc').value.trim();
+    const volume = document.getElementById('applyBizVolume').value;
+
+    if(!bizName || !category || !address || !phone || !email) {
+      alert('Please fill all required fields (*)');
+      return;
+    }
+
+    const newApplication = {
+      id: 'app_' + Date.now(),
+      bizName: bizName,
+      category: category,
+      address: address,
+      hours: hours || 'To be updated',
+      phone: phone,
+      email: email,
+      description: description || 'No description provided',
+      volume: volume,
+      status: 'pending',
+      appliedDate: new Date().toISOString()
+    };
+
+    businessApplications.push(newApplication);
+    saveApplications();
+    
+    document.getElementById('applyBizName').value = '';
+    document.getElementById('applyBizCategory').value = '';
+    document.getElementById('applyBizAddress').value = '';
+    document.getElementById('applyBizHours').value = '';
+    document.getElementById('applyBizPhone').value = '';
+    document.getElementById('applyBizEmail').value = '';
+    document.getElementById('applyBizDesc').value = '';
+    
+    renderApplications();
+    updateStats();
+    alert(`✅ Application submitted successfully!\n\n${bizName} will be reviewed shortly.`);
+  }
+
+  function approveApplication(appId) {
+    const appIndex = businessApplications.findIndex(a => a.id === appId);
+    if(appIndex === -1) return;
+    
+    const app = businessApplications[appIndex];
+    
+    const newBusiness = {
+      id: 'biz_' + nextBusinessId++,
+      name: app.bizName,
+      category: app.category,
+      address: app.address,
+      hours: app.hours,
+      phone: app.phone,
+      email: app.email,
+      description: app.description,
+      volume: app.volume,
+      services: [],
+      launchDate: new Date().toISOString(),
+      rating: 0,
+      totalBookings: 0,
+      reviews: []
+    };
+    
+    launchedBusinesses.push(newBusiness);
+    businessApplications.splice(appIndex, 1);
+    
+    saveLaunchedBusinesses();
+    saveApplications();
+    renderApplications();
+    renderLaunchedBusinesses();
+    updateStats();
+    
+    alert(`✅ ${app.bizName} has been APPROVED and LAUNCHED on Smart Queue!`);
+  }
+
+  function rejectApplication(appId) {
+    if(confirm('Are you sure you want to reject this application?')) {
+      const appIndex = businessApplications.findIndex(a => a.id === appId);
+      if(appIndex !== -1) {
+        businessApplications.splice(appIndex, 1);
+        saveApplications();
+        renderApplications();
+        updateStats();
+        alert('Application rejected and removed.');
+      }
+    }
+  }
+
+  function deleteBusiness(bizId) {
+    if(confirm('Remove this business from the platform?')) {
+      const bizIndex = launchedBusinesses.findIndex(b => b.id === bizId);
+      if(bizIndex !== -1) {
+        launchedBusinesses.splice(bizIndex, 1);
+        saveLaunchedBusinesses();
+        renderLaunchedBusinesses();
+        updateStats();
+        alert('Business removed from platform.');
+      }
+    }
+  }
+
+  function addServiceToBusiness(bizId, serviceName, price, duration) {
+    const biz = launchedBusinesses.find(b => b.id === bizId);
+    if(biz) {
+      if(!biz.services) biz.services = [];
+      biz.services.push({
+        id: 'svc_' + Date.now(),
+        name: serviceName,
+        price: parseFloat(price),
+        duration: duration
+      });
+      saveLaunchedBusinesses();
+      renderLaunchedBusinesses();
+      alert(`Service "${serviceName}" added to ${biz.name}`);
+    }
+  }
+
+  function renderApplications() {
+    const container = document.getElementById('applicationsList');
+    const pending = businessApplications.filter(a => a.status === 'pending');
+    
+    if(pending.length === 0) {
+      container.innerHTML = '<div style="text-align: center; padding: 2rem; color: #a88866;">✨ No pending applications. New businesses will appear here.</div>';
+      return;
+    }
+    
+    let html = '';
+    pending.forEach(app => {
+      const appliedDate = new Date(app.appliedDate).toLocaleDateString();
+      html += `
+        <div class="application-card">
+          <div class="application-header">
+            <div class="business-name">${escapeHtml(app.bizName)}</div>
+            <span class="status-badge status-pending"><i class="fas fa-clock"></i> Pending Review</span>
+          </div>
+          <div class="application-details">
+            <p><i class="fas fa-tag"></i> <strong>Category:</strong> ${escapeHtml(app.category)}</p>
+            <p><i class="fas fa-location-dot"></i> ${escapeHtml(app.address)}</p>
+            <p><i class="fas fa-phone"></i> ${escapeHtml(app.phone)} | <i class="fas fa-envelope"></i> ${escapeHtml(app.email)}</p>
+            <p><i class="fas fa-clock"></i> Hours: ${escapeHtml(app.hours)}</p>
+            <p><i class="fas fa-align-left"></i> ${escapeHtml(app.description.substring(0, 150))}${app.description.length > 150 ? '...' : ''}</p>
+            <p><i class="fas fa-chart-line"></i> Expected Volume: ${app.volume}</p>
+            <p><i class="fas fa-calendar"></i> Applied: ${appliedDate}</p>
+          </div>
+          <div>
+            <button class="btn-approve" onclick="approveApplication('${app.id}')"><i class="fas fa-check-circle"></i> Approve & Launch</button>
+            <button class="btn-reject" onclick="rejectApplication('${app.id}')"><i class="fas fa-times-circle"></i> Reject</button>
+          </div>
+        </div>
+      `;
+    });
+    
+    container.innerHTML = html;
+  }
+
+  function renderLaunchedBusinesses() {
+    const container = document.getElementById('activeBusinessesList');
+    
+    if(launchedBusinesses.length === 0) {
+      container.innerHTML = '<div style="text-align: center; padding: 2rem; color: #a88866;">🚀 No launched businesses yet. Approve applications to get started!</div>';
+      return;
+    }
+    
+    let html = '';
+    launchedBusinesses.forEach(biz => {
+      const launchDate = new Date(biz.launchDate).toLocaleDateString();
+      const rating = biz.rating || 0;
+      const stars = '★'.repeat(Math.floor(rating)) + '☆'.repeat(5 - Math.floor(rating));
+      
+      html += `
+        <div class="business-card">
+          <div class="application-header">
+            <div class="business-name">${escapeHtml(biz.name)}</div>
+            <span class="status-badge status-launched"><i class="fas fa-rocket"></i> Launched</span>
+          </div>
+          <div class="business-details">
+            <p><i class="fas fa-tag"></i> ${escapeHtml(biz.category)}</p>
+            <p><i class="fas fa-location-dot"></i> ${escapeHtml(biz.address)}</p>
+            <p><i class="fas fa-clock"></i> ${escapeHtml(biz.hours)}</p>
+            <p><i class="fas fa-phone"></i> ${escapeHtml(biz.phone)}</p>
+            <p><i class="fas fa-star"></i> Rating: ${stars} (${rating})</p>
+            <p><i class="fas fa-calendar-check"></i> Launched: ${launchDate}</p>
+            <p><i class="fas fa-shopping-bag"></i> Total Bookings: ${biz.totalBookings || 0}</p>
+          </div>
+          <div>
+            <button onclick="showAddServiceModal('${biz.id}')" style="background:#059669;"><i class="fas fa-plus"></i> Add Service</button>
+            <button onclick="deleteBusiness('${biz.id}')" style="background:#dc2626;"><i class="fas fa-trash"></i> Remove</button>
+          </div>
+          <div id="services-${biz.id}" style="margin-top: 0.8rem;">
+            ${renderServicesForBusiness(biz)}
+          </div>
+        </div>
+      `;
+    });
+    
+    container.innerHTML = html;
+  }
+
+  function renderServicesForBusiness(biz) {
+    if(!biz.services || biz.services.length === 0) {
+      return '<div style="font-size: 0.75rem; color: #a88866;"><i class="fas fa-info-circle"></i> No services added yet. Click "Add Service" to get started.</div>';
+    }
+    
+    let svcHtml = '<div style="font-size: 0.75rem;"><strong>Services:</strong><br>';
+    biz.services.forEach(svc => {
+      svcHtml += `&nbsp;&nbsp;• ${escapeHtml(svc.name)} - ₹${svc.price} (${svc.duration} mins)<br>`;
+    });
+    svcHtml += '</div>';
+    return svcHtml;
+  }
+
+  function showAddServiceModal(bizId) {
+    const serviceName = prompt('Enter service name:');
+    if(!serviceName) return;
+    const price = prompt('Enter price (₹):');
+    if(!price) return;
+    const duration = prompt('Enter duration (minutes):');
+    if(!duration) return;
+    
+    addServiceToBusiness(bizId, serviceName, price, duration);
+  }
+
+  function updateStats() {
+    const pendingCount = businessApplications.filter(a => a.status === 'pending').length;
+    document.getElementById('totalLaunchedStat').innerText = launchedBusinesses.length;
+    document.getElementById('pendingAppsStat').innerText = pendingCount;
+  }
+
+  function escapeHtml(str) {
+    if(!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if(m === '&') return '&amp;';
+      if(m === '<') return '&lt;';
+      if(m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  // Footer functions
+  window.showAbout = () => alert("Smart Queue: India's leading queue & booking platform since 2022.");
+  window.showCareers = () => alert("Join our mission! We're hiring product engineers.");
+  window.showSellOnPlatform = () => alert("Partner with us: List your business and grow.");
+  window.showAccount = () => alert("Your account dashboard - manage profile.");
+  window.showReservations = () => alert("View your upcoming reservations.");
+  window.helpCenter = () => alert("Help Center: FAQs and support tickets.");
+  window.showSupport = () => alert("24/7 Support: Email support@smartqueue.in or call +91 80 1234 5678");
+  window.scrollToSection = () => {};
+
+  // Initialize
+  document.addEventListener('DOMContentLoaded', () => {
+    loadApplicationData();
+    renderApplications();
+    renderLaunchedBusinesses();
+    
+    document.getElementById('submitApplicationBtn').addEventListener('click', submitApplication);
+  });
+
+  // Make functions global for onclick handlers
+  window.approveApplication = approveApplication;
+  window.rejectApplication = rejectApplication;
+  window.deleteBusiness = deleteBusiness;
+  window.addServiceToBusiness = addServiceToBusiness;
+  window.showAddServiceModal = showAddServiceModal;
+</script>
+</body>
+</html>

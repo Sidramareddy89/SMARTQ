@@ -1,0 +1,17 @@
+# Django/Python gitignore
+__pycache__/
+*.py[cod]
+*$py.class
+db.sqlite3
+db.sqlite3-journal
+.env
+.venv/
+venv/
+ENV/
+env/
+*.log
+.vscode/
+node_modules/
+package-lock.json
+server.err.log
+server.log
